@@ -15,13 +15,6 @@
     btnToggleTheme: document.getElementById('btnToggleTheme'),
     labelTheme: document.getElementById('labelTheme'),
 
-    pillArc: document.getElementById('pillArc'),
-    pillFilter: document.getElementById('pillFilter'),
-    pillPlate: document.getElementById('pillPlate'),
-
-    btnPresetDirectUV: document.getElementById('btnPresetDirectUV'),
-    btnPresetBlockUV: document.getElementById('btnPresetBlockUV'),
-
     valAngle: document.getElementById('valAngle'),
     subAngle: document.getElementById('subAngle'),
     valCharge: document.getElementById('valCharge'),
@@ -62,9 +55,6 @@
     els.arcBtnMainText.textContent = d.arcOn ? 'TẮT ĐÈN HỒ QUANG ĐIỆN' : 'BẬT ĐÈN HỒ QUANG ĐIỆN';
     els.arcBtnStateChip.textContent = d.arcOn ? 'ĐANG BẬT' : 'TẮT';
 
-    els.pillArc.classList.toggle('is-arc-on', d.arcOn);
-    els.pillArc.innerHTML = `<span class="dot"></span>Đèn hồ quang: ${d.arcOn ? 'ĐANG CHIẾU SÁNG' : 'ĐANG TẮT'}`;
-
     // 2. Thanh trượt cường độ
     els.sliderIntensity.value = String(d.intensityPct);
     els.outIntensity.textContent = `${d.intensityPct}%`;
@@ -77,14 +67,6 @@
       btn.tabIndex = selected ? 0 : -1;
     });
 
-    if (d.filter === 'none') {
-      els.pillFilter.textContent = '(2) Không đặt kính chắn';
-    } else if (d.filter === 'uv_absorbing_glass') {
-      els.pillFilter.textContent = '(2) Kính hấp thụ tia UV';
-    } else {
-      els.pillFilter.textContent = '(2) Tấm thạch anh (cho UV qua)';
-    }
-
     // 4. Kim loại & dấu điện tích (Bộ phận 3)
     els.selectMetal.value = d.metal;
     els.polarityButtons.forEach((btn) => {
@@ -93,11 +75,6 @@
       btn.setAttribute('aria-checked', String(selected));
       btn.tabIndex = selected ? 0 : -1;
     });
-
-    els.pillPlate.textContent =
-      d.polarity === 'negative'
-        ? `(3) Tấm ${d.metalInfo.symbol}: Tích điện âm (−)`
-        : `(3) Tấm ${d.metalInfo.symbol}: Tích điện dương (+)`;
 
     els.sliderInitialAngle.value = String(d.initialAngleDeg);
     els.outInitialAngle.textContent = `${d.initialAngleDeg}°`;
@@ -267,28 +244,6 @@
 
   els.btnResetAll.addEventListener('click', () => {
     model.resetAll();
-    syncControlsUI();
-  });
-
-  // Nút thao tác nhanh ngay trên khung Hình 9.1
-  els.btnPresetDirectUV.addEventListener('click', () => {
-    model.state.metal = 'Zn';
-    model.state.polarity = 'negative';
-    model.state.filter = 'none';
-    if (model.chargeRatio < 0.25) {
-      model.rechargePlate();
-    }
-    model.state.arcOn = true;
-    syncControlsUI();
-  });
-
-  els.btnPresetBlockUV.addEventListener('click', () => {
-    model.state.filter = 'uv_absorbing_glass';
-    if (model.chargeRatio < 0.2) {
-      model.state.polarity = 'negative';
-      model.rechargePlate();
-    }
-    model.state.arcOn = true;
     syncControlsUI();
   });
 
