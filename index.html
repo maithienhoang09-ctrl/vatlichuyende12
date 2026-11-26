@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="textbook">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hình 9.1 SGK — Thí Nghiệm Của Hertz Năm 1887 Phát Hiện Hiệu Ứng Quang Điện</title>
+  <meta name="description" content="Mô phỏng tương tác chuẩn Sách giáo khoa Vật lí (Hình 9.1): Thí nghiệm của Heinrich Rudolf Hertz năm 1887 với tấm kẽm tích điện âm, tĩnh điện kế, đèn hồ quang điện và kính lọc sắc." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#mo-phong-hinh-9-1" class="skip-link">Chuyển thẳng tới mô phỏng Hình 9.1</a>
+
+  <!-- HEADER BÀI HỌC SGK -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="sgk-badge" aria-hidden="true">H.9.1</div>
+        <div>
+          <div class="eyebrow-row">
+            <span class="chapter-pill">VẬT LÍ · QUANG LƯỢNG TỬ</span>
+            <span class="chapter-pill chapter-pill--year">HEINRICH RUDOLF HERTZ · 1887</span>
+          </div>
+          <h1 class="site-title">I. SỰ PHÁT HIỆN HIỆU ỨNG QUANG ĐIỆN</h1>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Điều hướng bài học">
+        <a href="#mo-phong-hinh-9-1" class="nav-link">Mô phỏng Hình 9.1</a>
+        <a href="#cac-buoc-thi-nghiem" class="nav-link">Các bước thí nghiệm</a>
+        <a href="#kien-thuc-sgk" class="nav-link">Nội dung SGK</a>
+        <a href="#cau-hoi-bai-hoc" class="nav-link">Câu hỏi kiểm tra</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" id="btnToggleNumbers" class="tool-btn is-active" aria-pressed="true" title="Bật/tắt chú thích đánh số 1–6 chuẩn Hình 9.1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span>Số 1–6 SGK</span>
+        </button>
+        <button type="button" id="btnToggleElectrons" class="tool-btn is-active" aria-pressed="true" title="Hiển thị vi mô các quang electron bật khỏi tấm kim loại">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
+          </svg>
+          <span>Quang electron</span>
+        </button>
+        <button type="button" id="btnToggleTheme" class="tool-btn" aria-pressed="false" title="Chuyển đổi giao diện Sáng (Sách giáo khoa) và Tối (Phòng thí nghiệm)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="labelTheme">Nền tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PHẦN DẪN NHẬP CHUẨN SÁCH GIÁO KHOA -->
+    <section class="sgk-intro-section" aria-labelledby="sgk-lead-heading">
+      <div class="container">
+        <div class="sgk-lead-card">
+          <div class="sgk-lead-text">
+            <h2 id="sgk-lead-heading" class="sgk-subheading">
+              Thí nghiệm của Heinrich Rudolf Hertz (Hanh-rích Ru-đốp Héc) năm 1887
+            </h2>
+            <p>
+              Một <strong>tấm kẽm tích điện âm</strong> được chạm vào <strong>quả cầu tiếp điện</strong> của một <strong>tĩnh điện kế</strong>, kim của tĩnh điện kế lệch đi một góc xác định (<em>Hình 9.1</em>). Hãy chiếu chùm sáng do <strong>hồ quang điện</strong> phát ra (chứa nhiều tia tử ngoại) vào tấm kẽm, thử đặt <strong>kính hấp thụ tia tử ngoại</strong> vào khe <code>(2)</code> hoặc thay đổi tấm kim loại để trực tiếp quan sát góc lệch của kim tĩnh điện kế!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC MÔ PHỎNG TƯƠNG TÁC CHÍNH (HÌNH 9.1) -->
+    <section id="mo-phong-hinh-9-1" class="workspace-section" aria-label="Mô phỏng tương tác Hình 9.1">
+      <div class="container workspace-grid">
+
+        <!-- CỘT TRÁI: HÌNH 9.1 TƯƠNG TÁC + ĐỒ THỊ GÓC LỆCH KIM ĐIỆN KẾ -->
+        <div class="stage-column">
+          <div class="figure-card">
+            <div class="figure-topbar" aria-label="Chú giải Hình 9.1 Sách giáo khoa">
+              <div class="sgk-legend-title">Chú thích Hình 9.1 (SGK):</div>
+              <ol class="sgk-legend-list">
+                <li><span class="num-badge">1</span> Ánh sáng do hồ quang điện phát ra</li>
+                <li><span class="num-badge">2</span> Kính lọc sắc</li>
+                <li><span class="num-badge">3</span> Tấm kẽm tích điện âm</li>
+                <li><span class="num-badge">4</span> Quả cầu tiếp điện</li>
+                <li><span class="num-badge">5</span> Tĩnh điện kế</li>
+                <li><span class="num-badge">6</span> Kim điện kế</li>
+              </ol>
+            </div>
+
+            <!-- KHUNG CANVAS HÌNH 9.1 -->
+            <div class="canvas-wrapper">
+              <canvas
+                id="hertzTextbookCanvas"
+                aria-label="Mô phỏng Hình 9.1 Thí nghiệm của Hertz năm 1887 phát hiện hiệu ứng quang điện gồm: 1. Ánh sáng hồ quang điện, 2. Kính lọc sắc, 3. Tấm kẽm tích điện âm Zn, 4. Quả cầu tiếp điện, 5. Tĩnh điện kế, 6. Kim điện kế"
+              ></canvas>
+            </div>
+
+            <p class="figure-caption">
+              <em>Hình 9.1. Thí nghiệm của Hertz năm 1887 phát hiện hiệu ứng quang điện (Mô hình tương tác thời gian thực)</em>
+            </p>
+
+            <!-- ĐỒNG HỒ ĐO & ĐỒ THỊ GÓC LỆCH KIM TĨNH ĐIỆN KẾ -->
+            <div class="readout-and-chart">
+              <div class="telemetry-cards">
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Góc lệch kim điện kế (6)</span>
+                  <strong id="valAngle" class="telemetry-val mono">48.0°</strong>
+                  <span id="subAngle" class="telemetry-sub">Lệch góc xác định ban đầu</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Điện tích trên tấm kim loại (3)</span>
+                  <strong id="valCharge" class="telemetry-val mono">−100%</strong>
+                  <span id="subCharge" class="telemetry-sub">Tích điện âm (−)</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Tia tử ngoại tới tấm kim loại</span>
+                  <strong id="valUVStatus" class="telemetry-val">Chưa chiếu</strong>
+                  <span id="subUVStatus" class="telemetry-sub">Đèn hồ quang đang tắt</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Quang electron bật ra</span>
+                  <strong id="valPhotoelectrons" class="telemetry-val mono">0 hạt/s</strong>
+                  <span id="subPhotoelectrons" class="telemetry-sub">Không có bức xạ chiếu tới</span>
+                </div>
+              </div>
+
+              <!-- Đồ thị nhỏ theo dõi góc lệch α(t) theo thời gian -->
+              <div class="mini-chart-box">
+                <div class="mini-chart-header">
+                  <span>Đồ thị góc lệch kim tĩnh điện kế theo thời gian α(t)</span>
+                  <span id="chartTrendBadge" class="trend-badge">Kim đứng yên</span>
+                </div>
+                <canvas id="angleChartCanvas" aria-label="Đồ thị biểu diễn sự thay đổi góc lệch của kim tĩnh điện kế theo thời gian"></canvas>
+              </div>
+            </div>
+
+            <!-- HỘP GIẢI THÍCH HIỆN TƯỢNG ĐỘNG NGAY DƯỚI HÌNH -->
+            <div class="live-explanation" aria-live="polite">
+              <div class="live-exp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8h.01M11 12h1v4h1" />
+                </svg>
+              </div>
+              <p id="liveExplanationText">
+                <strong>Trạng thái ban đầu:</strong> Tấm kẽm (<code>Zn</code>) tích điện âm được chạm vào quả cầu tiếp điện (4), làm kim tĩnh điện kế (6) lệch đi một góc xác định <strong>48.0°</strong>. Hãy bấm <strong>BẬT ĐÈN HỒ QUANG ĐIỆN</strong> để quan sát hiện tượng!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: BẢNG ĐIỀU KHIỂN THÍ NGHIỆM -->
+        <aside class="control-column" aria-labelledby="panel-heading">
+          <div class="control-card">
+            <div class="control-header">
+              <h2 id="panel-heading" class="control-title">Bảng Điều Khiển Thí Nghiệm</h2>
+              <span class="control-badge">Chuẩn SGK</span>
+            </div>
+
+            <!-- 1. ĐIỀU KHIỂN NGUỒN SÁNG HỒ QUANG ĐIỆN (1) -->
+            <div class="control-section">
+              <span class="section-num-title">1. Nguồn sáng hồ quang điện (Bộ phận 1)</span>
+              <button type="button" id="btnArcLamp" class="arc-toggle-btn" aria-pressed="false">
+                <div class="arc-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="4" />
+                    <path stroke-linecap="round" d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
+                  </svg>
+                </div>
+                <div class="arc-btn-copy">
+                  <strong id="arcBtnMainText">BẬT ĐÈN HỒ QUANG ĐIỆN</strong>
+                  <span>Phát ánh sáng nhìn thấy + tia tử ngoại mạnh</span>
+                </div>
+                <span id="arcBtnStateChip" class="state-pill">TẮT</span>
+              </button>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="sliderIntensity">Cường độ chùm sáng hồ quang</label>
+                  <output id="outIntensity" for="sliderIntensity" class="slider-val mono">100%</output>
+                </div>
+                <input type="range" id="sliderIntensity" min="25" max="150" step="5" value="100" class="sgk-slider" />
+              </div>
+            </div>
+
+            <!-- 2. KÍNH LỌC SẮC / KÍNH HẤP THỤ TIA TỬ NGOẠI (2) -->
+            <div class="control-section">
+              <span class="section-num-title" id="filterLabel">2. Kính lọc sắc trước tấm kim loại (Bộ phận 2)</span>
+              <div class="radio-stack" role="radiogroup" aria-labelledby="filterLabel">
+                <button type="button" class="choice-btn is-selected" data-filter="none" role="radio" aria-checked="true">
+                  <span class="choice-radio"></span>
+                  <div>
+                    <strong>Không đặt kính chắn</strong>
+                    <small>Cả tia tử ngoại và ánh sáng nhìn thấy đều tới tấm kim loại</small>
+                  </div>
+                </button>
+                <button type="button" class="choice-btn" data-filter="uv_absorbing_glass" role="radio" aria-checked="false">
+                  <span class="choice-radio"></span>
+                  <div>
+                    <strong>Kính hấp thụ tia tử ngoại (Thủy tinh)</strong>
+                    <small>Chặn tia tử ngoại; chỉ ánh sáng nhìn thấy đi qua</small>
+                  </div>
+                </button>
+                <button type="button" class="choice-btn" data-filter="quartz" role="radio" aria-checked="false">
+                  <span class="choice-radio"></span>
+                  <div>
+                    <strong>Tấm thạch anh trong suốt</strong>
+                    <small>Không hấp thụ tia tử ngoại (tia UV vẫn truyền qua)</small>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. TẤM KIM LOẠI & DẤU ĐIỆN TÍCH (3) -->
+            <div class="control-section">
+              <span class="section-num-title">3. Tấm kim loại &amp; Tích điện (Bộ phận 3)</span>
+
+              <div class="field-group">
+                <label for="selectMetal" class="sub-label">Chọn tấm kim loại thử nghiệm:</label>
+                <select id="selectMetal" class="sgk-select">
+                  <option value="Zn" selected>Tấm kẽm — Zn (Chuẩn Hình 9.1 SGK · λ₀ = 0,35 μm)</option>
+                  <option value="Al">Tấm nhôm — Al (Kim loại khác · λ₀ = 0,36 μm)</option>
+                  <option value="Cu">Tấm đồng — Cu (Kim loại khác · λ₀ = 0,30 μm)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <span class="sub-label" id="polarityLabel">Trạng thái tích điện của tấm kim loại:</span>
+                <div class="polarity-grid" role="radiogroup" aria-labelledby="polarityLabel">
+                  <button type="button" class="pol-btn is-selected" data-polarity="negative" role="radio" aria-checked="true">
+                    <strong>Tích điện âm (−)</strong>
+                    <span>Chuẩn SGK</span>
+                  </button>
+                  <button type="button" class="pol-btn" data-polarity="positive" role="radio" aria-checked="false">
+                    <strong>Tích điện dương (+)</strong>
+                    <span>Mở rộng so sánh</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-top">
+                  <label for="sliderInitialAngle">Độ lệch ban đầu khi nạp điện (α₀)</label>
+                  <output id="outInitialAngle" for="sliderInitialAngle" class="slider-val mono">48°</output>
+                </div>
+                <input type="range" id="sliderInitialAngle" min="20" max="60" step="2" value="48" class="sgk-slider" />
+              </div>
+            </div>
+
+            <!-- 4. NÚT NẠP LẠI ĐIỆN TÍCH & RESET -->
+            <div class="control-actions">
+              <button type="button" id="btnRecharge" class="btn-recharge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+                <span>Tích điện lại cho tấm kim loại</span>
+              </button>
+              <button type="button" id="btnResetAll" class="btn-reset">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0019.5 15M18.36 5.64A9 9 0 004.5 9" />
+                </svg>
+                <span>Đặt lại ban đầu (Reset)</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CÁC KỊCH BẢN THỰC HÀNH THEO ĐÚNG TRÌNH TỰ BÀI HỌC SGK -->
+    <section id="cac-buoc-thi-nghiem" class="section-block" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">THỰC HÀNH QUAN SÁT &amp; SO SÁNH</span>
+            <h2 id="steps-heading" class="section-title">4 Thí Nghiệm Đối Chứng Theo Sách Giáo Khoa</h2>
+          </div>
+          <p class="section-desc">
+            Bấm vào từng trường hợp bên dưới để mô hình tự động thiết lập đúng điều kiện và trình diễn hiện tượng trên tĩnh điện kế.
+          </p>
+        </div>
+
+        <div class="experiment-cards-grid">
+          <article class="exp-card">
+            <span class="exp-step-badge">Thí nghiệm 1 · Chuẩn Hình 9.1</span>
+            <h3>Chiếu hồ quang điện vào tấm kẽm tích điện âm</h3>
+            <p>Tấm <code>Zn</code> tích điện âm (kim lệch <code>48°</code>), không đặt kính chắn. Bật đèn hồ quang điện phát tia tử ngoại chiếu vào tấm kẽm.</p>
+            <div class="exp-result exp-result--decrease">Hiện tượng: Góc lệch kim tĩnh điện kế giảm dần về 0°</div>
+            <button type="button" class="exp-run-btn" data-scenario="zn_neg_uv">Chạy Thí nghiệm 1 →</button>
+          </article>
+
+          <article class="exp-card">
+            <span class="exp-step-badge">Thí nghiệm 2 · Chắn tia tử ngoại</span>
+            <h3>Đặt kính hấp thụ tia tử ngoại trước tấm kẽm</h3>
+            <p>Tấm <code>Zn</code> tích điện âm (kim lệch <code>48°</code>), đặt tấm kính thủy tinh hấp thụ tia tử ngoại tại vị trí <code>(2)</code> rồi chiếu đèn hồ quang.</p>
+            <div class="exp-result exp-result--static">Hiện tượng: Góc lệch kim KHÔNG giảm (giữ nguyên 48°)</div>
+            <button type="button" class="exp-run-btn" data-scenario="zn_neg_glass">Chạy Thí nghiệm 2 →</button>
+          </article>
+
+          <article class="exp-card">
+            <span class="exp-step-badge">Thí nghiệm 3 · Đổi tấm kim loại khác</span>
+            <h3>Thay tấm kẽm bằng tấm nhôm (Al) tích điện âm</h3>
+            <p>Thay tấm <code>Zn</code> bằng tấm kim loại khác (<code>Al</code>) cũng tích điện âm, chiếu trực tiếp chùm sáng hồ quang giàu tia tử ngoại.</p>
+            <div class="exp-result exp-result--decrease">Hiện tượng: Góc lệch kim tĩnh điện kế cũng giảm dần</div>
+            <button type="button" class="exp-run-btn" data-scenario="al_neg_uv">Chạy Thí nghiệm 3 →</button>
+          </article>
+
+          <article class="exp-card">
+            <span class="exp-step-badge">Thí nghiệm 4 · Mở rộng tư duy</span>
+            <h3>Thay bằng tấm kẽm tích điện DƯƠNG (+)</h3>
+            <p>Tích điện dương (<code>+</code>) cho tấm <code>Zn</code> rồi chiếu tia tử ngoại. Quang electron vừa bật ra bị lực điện hút ngược trở lại tấm kẽm.</p>
+            <div class="exp-result exp-result--static">Hiện tượng: Góc lệch kim tĩnh điện kế không giảm</div>
+            <button type="button" class="exp-run-btn" data-scenario="zn_pos_uv">Chạy Thí nghiệm 4 →</button>
+          </article>
+        </div>
+
+        <!-- Bảng tổng hợp so sánh kết quả chuẩn SGK -->
+        <div class="table-box">
+          <h3 class="table-title">Bảng Tổng Hợp Kết Quả Quan Sát Thí Nghiệm Hertz (1887)</h3>
+          <div class="table-scroll">
+            <table class="sgk-table">
+              <thead>
+                <tr>
+                  <th scope="col">Trường hợp thí nghiệm</th>
+                  <th scope="col">Tia tử ngoại tới tấm kim loại?</th>
+                  <th scope="col">Góc lệch kim tĩnh điện kế (6)</th>
+                  <th scope="col">Giải thích bản chất vật lí</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td><strong>1. Tấm kẽm (Zn) tích điện âm (−), chiếu trực tiếp hồ quang điện</strong></td>
+                  <td><span class="tag-yes">Có tia tử ngoại</span></td>
+                  <td><strong>Giảm nhanh về 0°</strong></td>
+                  <td>Tia tử ngoại làm bật các <strong>quang electron</strong> ra khỏi mặt tấm kẽm; tấm kẽm âm đẩy chúng ra xa nên mất dần điện tích âm.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Thay tấm kẽm bằng tấm kim loại khác (Al, Cu) tích điện âm (−)</strong></td>
+                  <td><span class="tag-yes">Có tia tử ngoại</span></td>
+                  <td><strong>Cũng giảm dần về 0°</strong></td>
+                  <td>Chứng tỏ hiện tượng bật electron dưới tác dụng bức xạ tử ngoại là tính chất chung của các kim loại.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Đặt kính hấp thụ tia tử ngoại (thủy tinh) trước tấm kẽm âm (−)</strong></td>
+                  <td><span class="tag-no">Bị kính hấp thụ mất</span></td>
+                  <td><strong>Không thay đổi (đứng yên)</strong></td>
+                  <td>Ánh sáng nhìn thấy đi qua kính có bước sóng dài, không đủ năng lượng làm bật electron khỏi bề mặt kẽm.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Tấm kẽm (Zn) tích điện dương (+), chiếu trực tiếp hồ quang điện</strong></td>
+                  <td><span class="tag-yes">Có tia tử ngoại</span></td>
+                  <td><strong>Không giảm</strong></td>
+                  <td>Quang electron bật ra khỏi mặt kẽm lập tức bị điện tích dương của tấm kẽm hút quay trở lại nên điện tích không giảm.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC NỘI DUNG LÝ THUYẾT & GHI NHỚ SÁCH GIÁO KHOA -->
+    <section id="kien-thuc-sgk" class="section-block section-sgk-theory" aria-labelledby="theory-heading">
+      <div class="container">
+        <div class="sgk-textbook-page">
+          <div class="sgk-page-header">
+            <span class="sgk-roman">I.</span>
+            <h2 id="theory-heading">SỰ PHÁT HIỆN HIỆU ỨNG QUANG ĐIỆN</h2>
+          </div>
+
+          <div class="sgk-two-col">
+            <div class="sgk-prose">
+              <p>
+                Hiệu ứng quang điện do <strong>Heinrich Rudolf Hertz</strong> (Hanh-rích Ru-đốp Héc) – nhà vật lí người Đức phát hiện bằng thí nghiệm năm 1887. Một tấm kẽm tích điện âm được chạm vào quả cầu tiếp điện của một tĩnh điện kế, kim của tĩnh điện kế lệch đi một góc xác định (<em>Hình 9.1</em>).
+              </p>
+              <p>
+                Chiếu một chùm sáng do hồ quang điện phát ra tia tử ngoại vào tấm kẽm thì thấy <strong>góc lệch của kim tĩnh điện kế giảm</strong>. Thay tấm kẽm bằng một tấm kim loại khác tích điện âm thì hiện tượng trên cũng xảy ra. Khi sử dụng các loại <strong>kính hấp thụ tia tử ngoại</strong> trước khi các bức xạ chiếu vào tấm kẽm thì hiện tượng như trên <strong>không xảy ra</strong>.
+              </p>
+            </div>
+
+            <!-- Hộp Ghi nhớ / Khái niệm trọng tâm SGK -->
+            <div class="sgk-keybox">
+              <div class="sgk-keybox-title">GHI NHỚ KIẾN THỨC TRỌNG TÂM</div>
+              <ul class="sgk-definitions">
+                <li>
+                  Hiện tượng một chùm bức xạ thích hợp làm bật các electron ra khỏi mặt tấm kim loại được gọi là <strong>hiệu ứng quang điện</strong> (ngoài).
+                </li>
+                <li>
+                  Các electron bị bứt ra khỏi kim loại khi bị chiếu sáng gọi là <strong>quang electron</strong>.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÂU HỎI TỰ KIỂM TRA BÀI HỌC -->
+    <section id="cau-hoi-bai-hoc" class="section-block" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">CÂU HỎI &amp; BÀI TẬP VẬN DỤNG</span>
+            <h2 id="quiz-heading" class="section-title">Kiểm Tra Nhanh Hiểu Biết Qua Thí Nghiệm Hình 9.1</h2>
+          </div>
+        </div>
+
+        <div class="quiz-grid">
+          <div class="quiz-card" data-correct="c">
+            <p class="quiz-question">
+              <strong>Câu 1:</strong> Trong thí nghiệm của Hertz (Hình 9.1), vì sao khi đặt một tấm thủy tinh không màu (hấp thụ tia tử ngoại) chắn chùm sáng hồ quang trước tấm kẽm tích điện âm thì góc lệch kim tĩnh điện kế không giảm?
+            </p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-btn" data-choice="a">A. Vì tấm thủy tinh chắn hoàn toàn mọi tia sáng không cho truyền qua.</button>
+              <button type="button" class="quiz-btn" data-choice="b">B. Vì tấm thủy tinh làm tấm kẽm nhiễm điện âm mạnh hơn.</button>
+              <button type="button" class="quiz-btn" data-choice="c">C. Vì tia tử ngoại đã bị thủy tinh hấp thụ, còn ánh sáng nhìn thấy truyền qua không làm bật được electron khỏi tấm kẽm.</button>
+            </div>
+            <p class="quiz-answer-note hidden"></p>
+          </div>
+
+          <div class="quiz-card" data-correct="b">
+            <p class="quiz-question">
+              <strong>Câu 2:</strong> Nếu ban đầu tích điện <strong>dương (+)</strong> khá lớn cho tấm kẽm rồi chiếu trực tiếp chùm sáng hồ quang điện vào tấm kẽm thì góc lệch kim tĩnh điện kế thay đổi thế nào?
+            </p>
+            <div class="quiz-choices">
+              <button type="button" class="quiz-btn" data-choice="a">A. Kim tĩnh điện kế giảm nhanh về 0° giống hệt khi tích điện âm.</button>
+              <button type="button" class="quiz-btn" data-choice="b">B. Góc lệch của kim hầu như không thay đổi vì các quang electron vừa bứt ra lập tức bị tấm kẽm tích điện dương hút trở lại.</button>
+              <button type="button" class="quiz-btn" data-choice="c">C. Không có bất kì quang electron nào bứt ra khỏi mặt kẽm.</button>
+            </div>
+            <p class="quiz-answer-note hidden"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Mô phỏng Hình 9.1 — Thí nghiệm của Hertz năm 1887 phát hiện hiệu ứng quang điện</strong> · Thiết kế trực quan theo Sách giáo khoa Vật lí.</p>
+      <p class="mono">Heinrich Rudolf Hertz (1887)</p>
+    </div>
+  </footer>
+
+  <script src="physics.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
